@@ -4,7 +4,7 @@ import random
 from glob import glob
 
 SRC_DIR = "dataset"
-OUT_DIR = "augmented-data"
+OUT_DIR = "augmented_data"
 TARGET = 500
 
 def augment_image(image):

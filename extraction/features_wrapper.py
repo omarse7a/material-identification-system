@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import os
 import pandas as pd
-from color_distribution import extract_color_distribution
+from extraction.color_distribution import extract_color_distribution
 from edge_detection import extract_edge_features
 
 
