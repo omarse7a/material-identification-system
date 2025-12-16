@@ -3,4 +3,5 @@
 /venv
 /.idea
 .localenv
-
+/__pycache__
+__pycache__
