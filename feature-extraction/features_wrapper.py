@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from color_distribution import extract_color_distribution
 from edge_detection import extract_edge_features
+from texture_extraction import extract_texture_features
 
 
 def get_dataset_combined_features(image_paths):
@@ -28,7 +29,8 @@ def get_dataset_combined_features(image_paths):
 
 FEATURE_PIPELINE = [
     extract_color_distribution,
-    extract_edge_features
+    extract_edge_features,
+    extract_texture_features
 ]
 
 def _get_combined_features(image_path):
@@ -73,6 +75,5 @@ if __name__ == "__main__":
         vector = _get_combined_features(test_path)
         if vector is not None:
             print(f"Successfully extracted features.")
-            print(f"Vector Shape: {vector.shape}") 
     else:
         print("Test image not found. Please check the path.")
