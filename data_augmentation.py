@@ -20,12 +20,12 @@ def augment_image(image):
         flip_code = random.choice([0, 1, -1]) # 0: Vertical, 1: Horizontal, -1: Both
         image = cv2.flip(image, flip_code)
 
-    # 2. random rotation (between -30 and 30 degrees)
+    # random rotation (between -30 and 30 degrees)
     angle = random.uniform(-30, 30)
     M = cv2.getRotationMatrix2D((w/2, h/2), angle, 1)
     image = cv2.warpAffine(image, M, (w, h))
 
-    # 3. random brightness and contrast
+    # random brightness and contrast
     alpha = random.uniform(0.6, 1.4) # controls contrast (1.0-1.5)
     beta = random.uniform(-50, 50)  # controls brightness
     image = cv2.convertScaleAbs(image, alpha=alpha, beta=beta)
