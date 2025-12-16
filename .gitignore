@@ -2,3 +2,5 @@
 /augmented-data
 /venv
 /.idea
+.localenv
+
