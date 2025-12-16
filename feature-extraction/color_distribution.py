@@ -1,53 +1,33 @@
 import cv2
-import os
 import matplotlib.pyplot as plt
 
-
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-def extract_color_distribution(image_path, root_dir=None, bins=(8, 8, 8)):
+def extract_color_distribution(img, bins=(8, 8, 8)):
     """
         Extracts a 1D color distribution vector from an image.
         Args:
-            image_path: Relative path to image from project root
-            root_dir: Optional root directory override (defaults to PROJECT_ROOT)
+            img: Input image file
             bins: Histogram bins for each color channel
         Returns:
         np.array: A 1D array of normalized values.
             Vector size = bins[0] * bins[1] * bins[2]
     """
-    if root_dir is None:
-        root_dir = PROJECT_ROOT
-    full_path = os.path.join(root_dir, image_path)
-
-    image = cv2.imread(full_path)
-    if image is None:
-        return None
 
     # B, G, R ranges
     ranges = [0, 256, 0, 256, 0, 256]
 
-    hist = cv2.calcHist([image], [0, 1, 2], None, bins, ranges)
+    hist = cv2.calcHist([img], [0, 1, 2], None, bins, ranges)
 
     cv2.normalize(hist, hist)
     return hist.flatten()
 
 
 # For Debugging/viewing
-def visualize_color_distribution(image_path, root_dir=None):
+def visualize_color_distribution(img):
     """
      Re-calculates the steps to show:
         1. The Image
         2. Color dist before flattening
     """
-    if root_dir is None:
-        root_dir = PROJECT_ROOT
-
-    full_path = os.path.join(root_dir, image_path)
-    img = cv2.imread(full_path)
-    if img is None:
-        print(f"Error: Could not find image at {full_path}")
-        return
 
     img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
@@ -79,4 +59,5 @@ def visualize_color_distribution(image_path, root_dir=None):
 
     plt.show()
 if __name__ == "__main__":
-    visualize_color_distribution('dataset/cardboard/3a3a19b1-13c6-4ef9-a821-09fc0c9575d2.jpg')
+    image = cv2.imread('dataset/cardboard/3a3a19b1-13c6-4ef9-a821-09fc0c9575d2.jpg')
+    visualize_color_distribution(image)
