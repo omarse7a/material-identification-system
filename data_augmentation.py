@@ -1,5 +1,4 @@
 import cv2
-import numpy as np
 import os
 import random
 from glob import glob
@@ -57,9 +56,7 @@ for class_name in classes:
     
     # get existing images file paths
     images = glob(os.path.join(class_src_path, "*"))
-    current_count = len(images)
-    
-    print(f"Found {current_count} original images.")
+    current_count = 0
     
     # copy original images to the new folder first
     for img_path in images:
@@ -67,7 +64,9 @@ for class_name in classes:
         if img is not None:
             filename = os.path.basename(img_path)
             cv2.imwrite(os.path.join(class_out_path, filename), img)
-            
+            current_count += 1
+        
+    print(f"Found {current_count} original non-corrupted images.")        
     # augment if we are below target
     if current_count < TARGET:
         needed = TARGET - current_count

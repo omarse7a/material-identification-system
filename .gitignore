@@ -1,3 +1,6 @@
 /dataset
 /augmented-data
 /venv
+/.idea
+.localenv
+
