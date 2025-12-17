@@ -2,8 +2,8 @@ import cv2
 import numpy as np
 import os
 import pandas as pd
-from extraction.color_distribution import extract_color_distribution
-from edge_detection import extract_edge_features
+from .color_distribution import extract_color_distribution
+from .edge_detection import extract_edge_features
 
 
 def get_dataset_combined_features(image_paths):
@@ -12,7 +12,7 @@ def get_dataset_combined_features(image_paths):
     Args:
         image_paths (list): List of paths to image files.   
     Returns:
-        DataFrame: a data frame with a 'combined_features' column for each image.
+        DataFrame: a data frame with a column per feature for each image.
     """
     data_list = []
     
@@ -20,7 +20,7 @@ def get_dataset_combined_features(image_paths):
         features = _get_combined_features(path)
         
         if features is not None:
-            data_list.append({'combined_features': features})
+            data_list.append(features)
 
     df = pd.DataFrame(data_list)
     return df
