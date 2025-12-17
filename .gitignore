@@ -1,5 +1,5 @@
-/dataset
-/augmented_data
+/data/dataset
+/data/augmented_data
 /venv
 /.idea
 .localenv
