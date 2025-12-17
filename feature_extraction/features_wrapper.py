@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from .color_distribution import extract_color_distribution
 from .edge_detection import extract_edge_features
+from .texture_extraction import extract_texture_features
 
 
 def get_dataset_combined_features(image_paths):

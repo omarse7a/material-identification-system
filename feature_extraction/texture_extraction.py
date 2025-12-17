@@ -2,27 +2,37 @@ import cv2
 import numpy as np
 from skimage.feature import local_binary_pattern
 
-def extract_texture_features(img, radius=1, method='uniform'):
+def extract_texture_features(img):
     """
-    Extracts a 1D feature vector representing the texture of the image using Local Binary Patterns (LBP).
-    Args:
-        img: The input image.
-        n_points: Number of neighbouring points.
-        radius: Radius of circle i.e. distance from the center pixel.
-        method: Method to determine the pattern.
-    Returns:
-        np.array: A 1D numpy array containing the texture features.
-    """
-    n_points = 8 * radius  # Number of points
+    Extracts Multi-Scale LBP (Local Binary Pattern) features.
     
-    # Convert to grayscale for lbp to work on
-    gray_img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    We use 'nri_uniform' (Non-Rotation-Invariant Uniform) LBP which has 59 bins for P=8.
+    We compute this at two scales (Radius=1 and Radius=3) to capture both 
+    fine surface texture and coarser patterns.
+    
+    Total features: 59 (R=1) + 59 (R=3) = 118 features.
+    """
+    # 1. Convert to grayscale
+    if len(img.shape) == 3:
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    else:
+        gray = img
 
-    # Compute LBP
-    lbp = local_binary_pattern(gray_img, n_points, radius, method)
+    # 2. Resize for consistency
+    gray = cv2.resize(gray, (256, 256))
 
-    # Compute histogram i.e. distribution of patterns/textures
-    n_bins = int(lbp.max() + 1) # Number of different labels
-    hist, _ = np.histogram(lbp.ravel(), bins=n_bins, range=(0, n_bins),density=True)
+    # 3. Compute LBP at multiple scales
+    P = 8
+    
+    # Scale 1: Radius = 1 (Fine texture)
+    lbp_r1 = local_binary_pattern(gray, P, 1, method='nri_uniform')
+    hist_r1, _ = np.histogram(lbp_r1.ravel(), bins=59, range=(0, 59), density=True)
+    
+    # Scale 2: Radius = 3 (Coarse texture)
+    lbp_r3 = local_binary_pattern(gray, P, 3, method='nri_uniform')
+    hist_r3, _ = np.histogram(lbp_r3.ravel(), bins=59, range=(0, 59), density=True)
 
-    return hist
+    # 4. Concatenate features
+    features = np.concatenate([hist_r1, hist_r3])
+    
+    return features.astype(np.float32)
