@@ -69,7 +69,7 @@ def _get_combined_features(image_path):
     # return full_feature_vector
 
 if __name__ == "__main__":
-    test_path = "dataset/cardboard/0a852349-3675-4471-9f16-bed7d5f7ec76.jpg" 
+    test_path = "data/dataset/cardboard/0a852349-3675-4471-9f16-bed7d5f7ec76.jpg" 
     
     if os.path.exists(test_path):
         vector = _get_combined_features(test_path)
