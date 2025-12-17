@@ -26,7 +26,7 @@ def get_dataset_combined_features(image_paths):
     df = pd.DataFrame(data_list)
     return df
 
-
+    
 FEATURE_PIPELINE = [
     extract_color_distribution,
     extract_edge_features,

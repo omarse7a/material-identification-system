@@ -17,7 +17,7 @@ def extract_edge_features(img):
     features = hog(
         grey_img,
         orientations=9,
-        pixels_per_cell=(8, 8),
+        pixels_per_cell=(16, 16),
         cells_per_block=(2, 2),
         visualize=False,
         feature_vector=True

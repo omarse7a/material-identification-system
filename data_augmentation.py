@@ -5,7 +5,7 @@ from glob import glob
 
 SRC_DIR = "data/dataset"
 OUT_DIR = "data/augmented_data"
-TARGET = 500
+TARGET = 1000
 
 def augment_image(image):
     """
@@ -15,9 +15,8 @@ def augment_image(image):
     h, w = image.shape[:2]
     
     # random flip or none
-    if random.random() < 0.5:
-        flip_code = random.choice([0, 1, -1]) # 0: Vertical, 1: Horizontal, -1: Both
-        image = cv2.flip(image, flip_code)
+    flip_code = random.choice([0, 1, -1]) # 0: Vertical, 1: Horizontal, -1: Both
+    image = cv2.flip(image, flip_code)
 
     # random rotation (between -30 and 30 degrees)
     angle = random.uniform(-30, 30)
@@ -30,16 +29,15 @@ def augment_image(image):
     image = cv2.convertScaleAbs(image, alpha=alpha, beta=beta)
     
     # random zoom then resize and crop
-    if random.random() < 0.5:
-        zoom_factor = random.uniform(0.8, 1.0)
-        crop_h, crop_w = int(h * zoom_factor), int(w * zoom_factor)
+    zoom_factor = random.uniform(0.8, 1.0)
+    crop_h, crop_w = int(h * zoom_factor), int(w * zoom_factor)
         
-        # center crop
-        start_y = (h - crop_h) // 2
-        start_x = (w - crop_w) // 2
+    # center crop
+    start_y = (h - crop_h) // 2
+    start_x = (w - crop_w) // 2
 
-        image = image[start_y:start_y+crop_h, start_x:start_x+crop_w]
-        image = cv2.resize(image, (w, h))
+    image = image[start_y:start_y+crop_h, start_x:start_x+crop_w]
+    image = cv2.resize(image, (w, h))
         
     return image
 
