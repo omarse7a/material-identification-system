@@ -28,7 +28,8 @@ def get_dataset_combined_features(image_paths):
 
 FEATURE_PIPELINE = [
     extract_color_distribution,
-    extract_edge_features
+    extract_edge_features,
+    extract_texture_features
 ]
 
 def _get_combined_features(image_path):
@@ -67,12 +68,11 @@ def _get_combined_features(image_path):
     # return full_feature_vector
 
 if __name__ == "__main__":
-    test_path = "dataset/cardboard/0a852349-3675-4471-9f16-bed7d5f7ec76.jpg" 
+    test_path = "data/dataset/cardboard/0a852349-3675-4471-9f16-bed7d5f7ec76.jpg" 
     
     if os.path.exists(test_path):
         vector = _get_combined_features(test_path)
         if vector is not None:
             print(f"Successfully extracted features.")
-            print(f"Vector Shape: {vector.shape}") 
     else:
         print("Test image not found. Please check the path.")

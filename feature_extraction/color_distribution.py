@@ -59,5 +59,5 @@ def visualize_color_distribution(img):
 
     plt.show()
 if __name__ == "__main__":
-    image = cv2.imread('dataset/cardboard/3a3a19b1-13c6-4ef9-a821-09fc0c9575d2.jpg')
+    image = cv2.imread('data/dataset/cardboard/3a3a19b1-13c6-4ef9-a821-09fc0c9575d2.jpg')
     visualize_color_distribution(image)
