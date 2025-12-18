@@ -3,11 +3,11 @@ import os
 import numpy as np
 import joblib
 import pandas as pd
-from feature_extraction.deep_feature_extractor import DeepFeatureExtractor as de
+from preprocessing.feature_extraction.deep_feature_extractor import DeepFeatureExtractor as de
 
 BOX_SIZE = 270
-SVM_PATH = 'models/deep_svm4.pkl'
-KNN_PATH = 'models/deep_knn2.pkl'
+SVM_PATH = 'models/best_svm.pkl'
+KNN_PATH = 'models/best_knn.pkl'
 DE = de()
 MODEL = None
 def load_model(choice):
@@ -31,7 +31,7 @@ def extract_features_from_image(img):
     return DE.extract_single(img)
     
 
-SVM_THRESHOLD = 0.6
+SVM_THRESHOLD = 0.5
 KNN_THRESHOLD = 0.5
 
 
