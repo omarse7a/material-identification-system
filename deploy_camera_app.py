@@ -3,13 +3,19 @@ import os
 import numpy as np
 import joblib
 import pandas as pd
-from feature_extraction.feature_extractor_flow import DeepFeatureExtractor as de
+from feature_extraction.deep_feature_extractor import DeepFeatureExtractor as de
 
-# --- Configuration ---
 BOX_SIZE = 270
-MODEL_PATH = 'models/deep_svm.pkl'  # Default to SVM, fallback to KNN if needed
+SVM_PATH = 'models/best_svm.pkl'
+KNN_PATH = 'models/best_knn.pkl'
 DE = de()
-def load_model():
+MODEL = None
+def load_model(choice):
+    if choice == 1:
+        MODEL_PATH = SVM_PATH
+    elif choice == 2:
+        MODEL_PATH = KNN_PATH
+
     if os.path.exists(MODEL_PATH):
         print(f"Loading model from {MODEL_PATH}...")
         return joblib.load(MODEL_PATH)
@@ -24,14 +30,14 @@ def extract_features_from_image(img):
     """
     Extracts features directly from an image array (ROI).
     """
-    return DE.extract_features(img)
+    return DE.extract_single(img)
     
 
-SVM_THRESHOLD = 0.45  # Confidence threshold for SVM
+SVM_THRESHOLD = 0.6
 
 def main():
     # 1. Load Model
-    model = load_model()
+    model = load_model(1)
     if model is None:
         return
 
@@ -54,7 +60,7 @@ def main():
             print("Failed to grab frame")
             break
 
-        # 3. Define ROI (Region of Interest) Box
+        # 3. Define the box
         height, width, _ = frame.shape
         
         # Calculate center
@@ -97,11 +103,7 @@ def main():
                 
                 # Predict
                 try:
-                    
                     #pred_class = model.predict(features_df)[0]
-                    
-                    
-                    # Try to get probability if supported
                     if hasattr(model, "predict_proba"):
                         probs = model.predict_proba(features_df)[0]
                         max_prob = np.max(probs)
