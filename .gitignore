@@ -5,3 +5,4 @@
 .localenv
 /__pycache__
 __pycache__
+*.jpg
