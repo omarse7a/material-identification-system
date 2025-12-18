@@ -6,11 +6,12 @@ import pandas as pd
 from feature_extraction.deep_feature_extractor import DeepFeatureExtractor as de
 
 BOX_SIZE = 270
-SVM_PATH = 'models/best_svm.pkl'
-KNN_PATH = 'models/best_knn.pkl'
+SVM_PATH = 'models/deep_svm4.pkl'
+KNN_PATH = 'models/deep_knn2.pkl'
 DE = de()
 MODEL = None
 def load_model(choice):
+    
     if choice == 1:
         MODEL_PATH = SVM_PATH
     elif choice == 2:
@@ -19,9 +20,6 @@ def load_model(choice):
     if os.path.exists(MODEL_PATH):
         print(f"Loading model from {MODEL_PATH}...")
         return joblib.load(MODEL_PATH)
-    elif os.path.exists('models/knn_model.pkl'):
-        print("SVM model not found, loading KNN model...")
-        return joblib.load('models/knn_model.pkl')
     else:
         print("Error: No model found in 'models/' directory.")
         return None
@@ -34,10 +32,12 @@ def extract_features_from_image(img):
     
 
 SVM_THRESHOLD = 0.6
+KNN_THRESHOLD = 0.5
+
 
 def main():
     # 1. Load Model
-    model = load_model(1)
+    model = load_model(2)
     if model is None:
         return
 
@@ -48,7 +48,6 @@ def main():
         return
 
     print("Camera started.")
-    print(f"Press 'SPACE' to capture and predict.")
     print("Press 'q' to quit.")
 
     prediction_text = "Ready"
@@ -103,8 +102,30 @@ def main():
                 
                 # Predict
                 try:
-                    #pred_class = model.predict(features_df)[0]
-                    if hasattr(model, "predict_proba"):
+                    # KNN Distance-based Rejection
+                    if hasattr(model, 'named_steps') and 'knn' in model.named_steps:
+                        # 1. Transform features manually for kneighbors
+                        X_transformed = model.named_steps['scaler'].transform(features_df)
+                        if 'pca' in model.named_steps:
+                            X_transformed = model.named_steps['pca'].transform(X_transformed)
+                        
+                        # 2. Get distances
+                        knn_clf = model.named_steps['knn']
+                        distances, _ = knn_clf.kneighbors(X_transformed)
+                        
+                        # 3. Average distance
+                        avg_dist = np.mean(distances, axis=1)[0]
+                        
+                        # 4. Predict
+                        pred_class = model.predict(features_df)[0]
+                        
+                        if avg_dist <= KNN_THRESHOLD:
+                            prediction_text = f"Prediction: {pred_class}"
+                        else:
+                            prediction_text = "Prediction: Unknown"
+                        probability_text = f"Dist: {avg_dist:.2f}"
+
+                    elif hasattr(model, "predict_proba"):
                         probs = model.predict_proba(features_df)[0]
                         max_prob = np.max(probs)
                         label_index = np.argmax(probs)
@@ -114,6 +135,8 @@ def main():
                             prediction_text = "Prediction: Unknown"
                         probability_text = f"Confidence: {max_prob:.2f}"
                     else:
+                        pred_class = model.predict(features_df)[0]
+                        prediction_text = f"Prediction: {pred_class}"
                         probability_text = ""
                         
                     print(f"{prediction_text} {probability_text}")
