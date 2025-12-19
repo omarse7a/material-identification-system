@@ -68,35 +68,31 @@ class FeatureExtractor:
         We compute this at two scales (Radius=1 and Radius=3) to capture both 
         fine surface texture and coarser patterns.
         
-        Total features: 59 (R=1) + 59 (R=3) = 118 features.
-        
         Args:
             img: Input image (BGR format)
             
         Returns:
             np.array: 118-dimensional texture feature vector
         """
-        # 1. Convert to grayscale
         if len(img.shape) == 3:
             gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         else:
             gray = img
 
-        # 2. Resize for consistency
         gray = cv2.resize(gray, (256, 256))
 
-        # 3. Compute LBP at multiple scales
+        # Compute LBP at multiple scales
         P = 8
         
-        # Scale 1: Radius = 1 (Fine texture)
+        # Radius = 1 (Fine texture)
         lbp_r1 = local_binary_pattern(gray, P, 1, method='nri_uniform')
         hist_r1, _ = np.histogram(lbp_r1.ravel(), bins=59, range=(0, 59), density=True)
         
-        # Scale 2: Radius = 3 (Coarse texture)
+        # Radius = 3 (Coarse texture)
         lbp_r3 = local_binary_pattern(gray, P, 3, method='nri_uniform')
         hist_r3, _ = np.histogram(lbp_r3.ravel(), bins=59, range=(0, 59), density=True)
 
-        # 4. Concatenate features
+        # Concatenate features
         features = np.concatenate([hist_r1, hist_r3])
         
         return features.astype(np.float32)
@@ -212,7 +208,6 @@ class FeatureExtractor:
             
         Returns:
             np.array: Combined feature vector containing all extracted features
-                     Total: 512 + 3780 + 118 + 6 + 7 + 5 + 4 = 4432 features
         """
         color_vec = self.extract_color_distribution(img)           # 512 features
         edge_vec = self.extract_edge_features(img)                 # 3780 features
