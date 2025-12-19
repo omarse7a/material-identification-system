@@ -1,7 +1,10 @@
 /data/dataset
 /data/augmented_data
+/models/*
 /venv
 /.idea
 .localenv
 /__pycache__
 __pycache__
+*.jpg
+.vscode
