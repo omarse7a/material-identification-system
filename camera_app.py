@@ -36,12 +36,12 @@ KNN_THRESHOLD = 0.5
 
 
 def main():
-    # 1. Load Model
+    #  Load Model
     model = load_model(2)
     if model is None:
         return
 
-    # 2. Start Camera
+    # Start Camera
     cap = cv2.VideoCapture(0)
     if not cap.isOpened():
         print("Error: Could not open camera.")
@@ -59,7 +59,6 @@ def main():
             print("Failed to grab frame")
             break
 
-        # 3. Define the box
         height, width, _ = frame.shape
         
         # Calculate center
@@ -81,7 +80,7 @@ def main():
 
         cv2.imshow('Material Identification', frame)
 
-        # 4. Handle User Input
+        # Handle User Input
         key = cv2.waitKey(1) & 0xFF
         
         if key == ord('q'):

@@ -81,7 +81,7 @@ class FeatureExtractor:
 
         gray = cv2.resize(gray, (256, 256))
 
-        # Compute LBP at multiple scales
+        
         P = 8
         
         # Radius = 1 (Fine texture)
@@ -92,7 +92,6 @@ class FeatureExtractor:
         lbp_r3 = local_binary_pattern(gray, P, 3, method='nri_uniform')
         hist_r3, _ = np.histogram(lbp_r3.ravel(), bins=59, range=(0, 59), density=True)
 
-        # Concatenate features
         features = np.concatenate([hist_r1, hist_r3])
         
         return features.astype(np.float32)
